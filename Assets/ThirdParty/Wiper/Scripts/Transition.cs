@@ -20,8 +20,8 @@ namespace Yakanashe.Wiper
         private static readonly int _direction = Shader.PropertyToID("_Direction");
         
 #if UNITY_EDITOR
-        private const string DefaultMaterialPath = "Assets/Yakanashe/Wiper/Materials/WiperMaterial.mat";
-        private const string DefaultTransitionCollectionPath = "Assets/Yakanashe/Wiper/ScriptableObjects/DefaultTransitionCollection.asset";
+        private const string DefaultMaterialPath = "Assets/ThirdParty/Wiper/Materials/WiperMaterial.mat";
+        private const string DefaultTransitionCollectionPath = "Assets/ThirdParty/Wiper/ScriptableObjects/DefaultTransitionCollection.asset";
 #endif
         public void Out(float delay = 0f, Action onComplete = null, EaseType ease = EaseType.Linear)
         {

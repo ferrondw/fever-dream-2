@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Yakapedia;
 
@@ -19,14 +18,31 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        HandleInput();
+        if (movementState == MovementState.Locked) return;
+        
+        movementState = GetStateByKeyboardInput();
+
+        var horizontalSpeed = movementState switch
+        {
+            MovementState.Left => -movementSpeed,
+            MovementState.Right => movementSpeed,
+            _ => 0
+        };
+
+        _rigidBody.velocity = new Vector2(horizontalSpeed, _rigidBody.velocity.y);
     }
 
-    private void HandleInput()
+    private MovementState GetStateByInput()
     {
-        _rigidBody.velocity = Input.touchCount > 0 && !Utility.IsFingerTouchingLayer("UI")
-            ? new Vector2(Input.GetTouch(0).position.x < _halfScreenWidth ? -movementSpeed : movementSpeed,
-                _rigidBody.velocity.y)
-            : new Vector2(0, _rigidBody.velocity.y);
+        if (Input.touchCount <= 0 || Utility.IsFingerTouchingLayer("UI")) return MovementState.Idle;
+        
+        return Input.GetTouch(0).position.x < _halfScreenWidth ? MovementState.Left : MovementState.Right;
+    }
+    
+    private MovementState GetStateByKeyboardInput()
+    {
+        if (!Input.anyKey || Input.GetAxisRaw("Horizontal") == 0) return MovementState.Idle;
+        
+        return Input.GetAxisRaw("Horizontal") < 0 ? MovementState.Left : MovementState.Right;
     }
 }
