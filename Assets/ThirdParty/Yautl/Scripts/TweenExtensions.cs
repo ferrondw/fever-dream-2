@@ -32,6 +32,13 @@ namespace Yakanashe.Yautl
             TweenRunner.Instance.Run(tween);
             return tween;
         }
+        
+        public static ITween EulerRotateTo(this Transform transform, Vector3 to, float duration, EaseType ease = EaseType.InOutSine)
+        {
+            var tween = new Tween<Vector3>(transform, () => transform.eulerAngles, v => transform.eulerAngles = v, to, duration, ease, Vector3.Lerp);
+            TweenRunner.Instance.Run(tween);
+            return tween;
+        }
 
         public static ITween ColorTo(this Graphic graphic, Color to, float duration, EaseType ease = EaseType.InOutSine)
         {
