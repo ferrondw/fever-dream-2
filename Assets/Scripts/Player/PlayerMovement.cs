@@ -3,11 +3,12 @@ using Yakapedia;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public Rigidbody2D RigidBody;
+    
     [SerializeField] private MovementState movementState;
     [SerializeField] private float movementSpeed = 8f;
     [SerializeField] private float gravityScale = 0.5f;
 
-    private Rigidbody2D _rigidBody;
     private float _halfScreenWidth;
     
     [HideInInspector] public Vector3 DefaultScale;
@@ -15,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         _halfScreenWidth = Screen.width * 0.5f;
-        _rigidBody = GetComponent<Rigidbody2D>();
+        RigidBody = GetComponent<Rigidbody2D>();
         DefaultScale = transform.localScale;
     }
 
@@ -35,14 +36,14 @@ public class PlayerMovement : MonoBehaviour
             _ => 0
         };
 
-        _rigidBody.velocity = new Vector2(horizontalSpeed, _rigidBody.velocity.y);
+        RigidBody.velocity = new Vector2(horizontalSpeed, RigidBody.velocity.y);
     }
 
     public void SetMovementState(MovementState state)
     {
         Debug.Log("Player movement state externally changed!");
         
-        _rigidBody.isKinematic = state == MovementState.Locked;
+        RigidBody.isKinematic = state == MovementState.Locked;
         movementState = state;
     }
 
