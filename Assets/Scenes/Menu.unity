@@ -263,6 +263,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8392738044023239478, guid: e54e35cd81e633c41a05ff42f6edf5f1, type: 3}
   m_PrefabInstance: {fileID: 39387433}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &169819744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 169819746}
+  - component: {fileID: 169819745}
+  m_Layer: 0
+  m_Name: Waypoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &169819745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169819744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0259c47320eeef47a2ae43545d5a9dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waypointName: Waypoint
+  visualisationColor: {r: 0, g: 1, b: 0, a: 1}
+  shouldDrawLines: 1
+  shouldTransformWithParent: 1
+  points:
+  - {x: -18, y: 35.4, z: 0}
+  - {x: -15.325302, y: 29.798359, z: -0.000015937798}
+  - {x: -10.934811, y: 40.446636, z: -0.000019123088}
+  - {x: -7.048935, y: 30.101246, z: 0.0000214043}
+  - {x: -2.557413, y: 35.198246, z: -0.0000076179817}
+--- !u!4 &169819746
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169819744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18, y: 35.4, z: 0}
+  m_LocalScale: {x: 0.67296, y: 0.67296, z: 0.67296}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &493270174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7389,3 +7443,4 @@ SceneRoots:
   - {fileID: 1284020617}
   - {fileID: 7183909775106787093}
   - {fileID: 597945286}
+  - {fileID: 169819746}

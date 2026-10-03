@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Yakanashe.Wiper;
 using Yakapedia;
 
@@ -16,10 +15,7 @@ public class SceneTest : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.P))
         {
-            transition.In(0.01f, () =>
-            {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            });
+            transition.In(0.01f, Utility.ReloadCurrentScene);
         }
     }
 }
