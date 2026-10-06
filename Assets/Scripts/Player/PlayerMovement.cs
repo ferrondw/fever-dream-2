@@ -56,8 +56,7 @@ public class PlayerMovement : MonoBehaviour
     
     private MovementState GetStateByKeyboardInput()
     {
-        if (!Input.anyKey || Input.GetAxisRaw("Horizontal") == 0) return MovementState.Idle;
-        
-        return Input.GetAxisRaw("Horizontal") < 0 ? MovementState.Left : MovementState.Right;
+        var input = Input.GetAxisRaw("Horizontal");
+        return input == 0 ? MovementState.Idle : input < 0 ? MovementState.Left : MovementState.Right;
     }
 }
