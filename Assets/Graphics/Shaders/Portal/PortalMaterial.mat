@@ -38,7 +38,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AccentAdd: 0.69
+    - _AccentAdd: 1.29
     - _InnerTwirlScale: 50
     - _InnerTwirlSpeed: 2
     - _OuterTwirlScale: 80
@@ -50,7 +50,8 @@ Material:
     - _ScrollStrength: 0.08
     - _TwirlSpeed: 4
     m_Colors:
-    - _Accent: {r: 0.054668054, g: 0.76680356, b: 0.8915094, a: 0}
+    - _Accent: {r: 0, g: 0.6166623, b: 0.7216981, a: 0}
+    - _PolygonScale: {r: 0.8, g: 0.85, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &368044129956972113

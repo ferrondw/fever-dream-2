@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6022790977287780780}
   - component: {fileID: 3159736616481711785}
   m_Layer: 0
-  m_Name: JumpPad (1)
+  m_Name: JumpPadFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.01}
-  m_LocalScale: {x: 0.8951444, y: 0.7588214, z: 0}
+  m_LocalScale: {x: 0.8951444, y: 0.53947186, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7675271146870928252}
@@ -113,7 +113,7 @@ GameObject:
   - component: {fileID: 8294984822148085157}
   - component: {fileID: 9105751771858610047}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4963,7 +4963,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.00327253, z: 0, w: 0.99999464}
   m_LocalPosition: {x: -13.83, y: -2.12, z: 1.26}
-  m_LocalScale: {x: 1.9073852, y: 0.82926106, z: 1}
+  m_LocalScale: {x: 1.9073852, y: 0.43428403, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6671656661036228833}
