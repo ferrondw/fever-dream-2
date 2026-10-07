@@ -1,21 +1,23 @@
 using UnityEngine;
 using Yakanashe.Wiper;
-using Yakapedia;
+using Yakanashe.Yautl;
+using EaseType = Yakanashe.Yautl.EaseType;
 
 public class SceneTest : MonoBehaviour
 {
-    public Transition transition;
+    private Transition _transition;
+    private Camera _camera;
 
     private void Start()
     {
-        transition.Out(0.01f);
-}
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
+        _transition ??= FindAnyObjectByType<Transition>();
+        _camera ??= FindAnyObjectByType<Camera>();
+        
+        _transition.Out(0.01f);
+        var camOrtho = _camera.orthographicSize;
+        _camera.OrthographicSizeTo(camOrtho * 0.6f, 0).OnComplete(() =>
         {
-            transition.In(0.01f, Utility.ReloadCurrentScene);
-        }
+            _camera.OrthographicSizeTo(camOrtho, 0.5f, EaseType.OutCubic);
+        });
     }
 }

@@ -77,5 +77,12 @@ namespace Yakanashe.Yautl
             TweenRunner.Instance.Run(tween);
             return tween;
         }
+        
+        public static ITween OrthographicSizeTo(this Camera cam, float to, float duration, EaseType ease = EaseType.InOutSine)
+        {
+            var tween = new Tween<float>(cam.transform, () => cam.orthographicSize, v => cam.orthographicSize = v, to, duration, ease, Mathf.Lerp);
+            TweenRunner.Instance.Run(tween);
+            return tween;
+        }
     }
 }

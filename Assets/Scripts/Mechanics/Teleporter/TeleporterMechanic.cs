@@ -16,7 +16,7 @@ public class TeleporterMechanic : MonoBehaviour, IMechanic
         component.SetMovementState(MovementState.Locked);
 
         component.transform.MoveTo(transform.position, 0.5f, EaseType.InCubic);
-        component.transform.EulerRotateTo(new Vector3(0, 0, 1000), 0.5f, EaseType.InCubic);
+        component.transform.EulerRotateTo(new Vector3(0, 0, 1080), 0.5f, EaseType.InCubic); // 3 full rotations, temporary fix though...
         component.transform.ScaleTo(new Vector3(0.1f, 0.1f, 0.1f), 0.5f, EaseType.InCubic).OnComplete(() =>
         {
             component.transform.MoveTo(endPosition.position, 0.5f, EaseType.InOutCubic).OnComplete(() =>
