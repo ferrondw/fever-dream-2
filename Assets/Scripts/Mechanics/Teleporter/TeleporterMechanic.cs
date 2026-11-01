@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Yakanashe.Yautl;
 
@@ -5,32 +6,30 @@ public class TeleporterMechanic : MonoBehaviour, IMechanic
 {
     [SerializeField] private Transform endPosition;
 
-    private Vector2 _cachedRigidbodyVelocity;
-    private float _cachedRigidbodyRotation;
+    private readonly List<GameObject> _currentTeleports = new();
 
     public void OnEnter(GameObject other)
     {
+        if (_currentTeleports.Contains(other)) return;
+        _currentTeleports.Add(other);
+
         other.TryGetComponent<Rigidbody2D>(out var component);
         if (!component) return;
 
-        _cachedRigidbodyVelocity = component.velocity;
-        _cachedRigidbodyRotation = component.angularVelocity;
+        var cachedVelocity = component.velocity;
+        var cachedAngularVelocity = component.angularVelocity;
+        var cachedScale = component.transform.localScale;
 
-        component.TryGetComponent<PlayerMovement>(out var playerMovement);
-        playerMovement?.SetMovementState(MovementState.Locked);
-
-        var resetScale = component.transform.localScale;
-
-        component.transform.MoveTo(transform.position, 0.5f, EaseType.InCubic);
-        component.transform.EulerRotateTo(new Vector3(0, 0, 1080), 0.5f, EaseType.InCubic);
-        component.transform.ScaleTo(new Vector3(0.1f, 0.1f, 0.1f), 0.5f, EaseType.InCubic).OnComplete(() =>
+        component.transform.MoveTo(transform.position, 0.3f, EaseType.InCubic);
+        component.transform.ScaleTo(new Vector3(0.1f, 0.1f, 0.1f), 0.3f, EaseType.InCubic).OnComplete(() =>
         {
-            component.transform.MoveTo(endPosition.position, 0.5f, EaseType.InOutCubic).OnComplete(() =>
+            component.transform.MoveTo(endPosition.position, 0.3f, EaseType.InOutCubic).OnComplete(() =>
             {
-                playerMovement?.SetMovementState(MovementState.Idle);
-                component.velocity = _cachedRigidbodyVelocity;
-                component.angularVelocity = _cachedRigidbodyRotation;
-                component.transform.ScaleTo(resetScale, 0.5f, EaseType.OutCubic);
+                component.velocity = cachedVelocity;
+                component.angularVelocity = cachedAngularVelocity;
+                component.transform.ScaleTo(cachedScale, 0.08f, EaseType.OutCubic);
+
+                _currentTeleports.Remove(other);
             });
         });
     }
