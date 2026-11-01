@@ -1,68 +1,140 @@
+using System;
 using UnityEngine;
-using Yakapedia;
+using UnityEngine.Events;
+using TMPro;
+using UnityEngine.SceneManagement;
+using Yakanashe.Wiper;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public Rigidbody2D RigidBody;
+    public MovementState state;
+    public static bool canShoot = true;
+ 
+    [SerializeField] private new Camera camera;
+    [SerializeField] private new Rigidbody2D rigidbody;
+    [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private int numberOfPoints;
+    [SerializeField] private float timeBetweenPoints;
+    [SerializeField] private float forceMultiplier;
+    [SerializeField] private Gradient stressColor;
+    [SerializeField] private float stressColorMultiplier;
+    [SerializeField] private float rayLength = 1.5f;
+    [SerializeField] private LayerMask ignoreMask;
 
-    [SerializeField] private MovementState movementState;
-    [SerializeField] private float movementSpeed = 8f;
-    [SerializeField] private float gravityScale = 0.5f;
+    [Space(20)] [SerializeField] private UnityEvent onPutt;
+    [SerializeField] private UnityEvent onLand;
+    public UnityEvent onBump;
+    
+    private Vector2 launchVelocity;
 
-    private float _halfScreenWidth;
-
-    [HideInInspector] public Vector3 DefaultScale;
-
-    private void Awake()
+    private void Start()
     {
-        _halfScreenWidth = Screen.width * 0.5f;
-        RigidBody = GetComponent<Rigidbody2D>();
-        DefaultScale = transform.localScale;
+        lineRenderer.positionCount = numberOfPoints;
+        canShoot = true;
     }
 
-    private void FixedUpdate()
+    public void SetMovementState(MovementState stateToSet)
     {
-        if (movementState == MovementState.Locked)
+        state = stateToSet;
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        Cursor.visible = hasFocus;
+    }
+
+    private void Update()
+    {
+        var velocity = rigidbody.velocity;
+        var targetSize = 7 + velocity.magnitude * 0.2f;
+        
+        if (Input.GetKeyDown(KeyCode.R))
         {
-            return;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
-
-        movementState = GetStateByKeyboardInput();
-
-        var horizontalSpeed = movementState switch
+        
+        if (Input.GetKeyDown(KeyCode.F))
         {
-            MovementState.Left => -movementSpeed,
-            MovementState.Right => movementSpeed,
-            _ => 0
-        };
-
-        RigidBody.velocity = new Vector2(horizontalSpeed, RigidBody.velocity.y);
-    }
-
-    public void SetMovementState(MovementState state)
-    {
-        Debug.Log("Player movement state externally changed!");
-
-        RigidBody.isKinematic = state == MovementState.Locked;
-        if (state == MovementState.Locked)
-        {
-            RigidBody.velocity = Vector2.zero;
-            RigidBody.angularVelocity = 0;
+            Screen.fullScreen = !Screen.fullScreen;
         }
+        
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            Cursor.lockState = Cursor.lockState == CursorLockMode.Confined ? CursorLockMode.None : CursorLockMode.Confined;
+        }
+        
+        camera.orthographicSize = Mathf.Lerp(camera.orthographicSize, targetSize, Time.deltaTime * 2);
 
-        movementState = state;
+        canShoot = CheckRays();
+        
+        if (canShoot && Input.GetMouseButton(0))
+        {
+            var worldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            worldPosition.z = 0;
+
+            Vector2 force = (transform.position - worldPosition) * forceMultiplier;
+
+            launchVelocity = force / rigidbody.mass;
+            DrawArc(launchVelocity);
+        }
+        else if (canShoot && Input.GetMouseButtonUp(0))
+        {
+            ShootBall();
+        }
+        else
+        {
+            lineRenderer.enabled = false;
+        }
     }
 
-    private MovementState GetStateByInput()
+    private void DrawArc(Vector2 initialVelocity)
     {
-        if (Input.touchCount <= 0 || Utility.IsFingerTouchingLayer("UI")) return MovementState.Idle;
+        var diff = transform.position - camera.ScreenToWorldPoint(Input.mousePosition);
+        var amount = Mathf.Clamp(Mathf.Clamp(diff.magnitude, 0, 20) / 30 - 0.2f, 0, 5);
+        lineRenderer.startColor = stressColor.Evaluate(amount * stressColorMultiplier);
+        var col = stressColor.Evaluate(amount * stressColorMultiplier);
+        lineRenderer.endColor = new Color(col.r, col.g, col.b, 0);
+        
+        lineRenderer.enabled = true;
+        var currentPosition = (Vector2)transform.position;
+        var currentVelocity = initialVelocity;
 
-        return Input.GetTouch(0).position.x < _halfScreenWidth ? MovementState.Left : MovementState.Right;
+        for (int i = 0; i < numberOfPoints; i++)
+        {
+            lineRenderer.SetPosition(i, currentPosition);
+
+            currentPosition += currentVelocity * timeBetweenPoints;
+            currentVelocity += Physics2D.gravity * (timeBetweenPoints);
+        }
     }
 
-    private MovementState GetStateByKeyboardInput()
+    private void ShootBall()
     {
-        var input = Input.GetAxisRaw("Horizontal");
-        return input == 0 ? MovementState.Idle : input < 0 ? MovementState.Left : MovementState.Right;
+        rigidbody.velocity = launchVelocity;
+        canShoot = false;
+        CameraFollow.Shake(0.2f, 0.3f);
+        lineRenderer.enabled = false;
+        
+        onPutt.Invoke();
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        var collisionTransform = other.transform;
+        var distanceY = transform.position.y - collisionTransform.position.y - collisionTransform.lossyScale.y / 2;
+        if (!(distanceY > 0)) return; // on top of platform
+        onLand.Invoke();
+    }
+
+    private bool CheckRays()
+    {
+        return Physics2D.OverlapCircle(transform.position, rayLength, ignoreMask);
+    }
+
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, rayLength);
     }
 }
