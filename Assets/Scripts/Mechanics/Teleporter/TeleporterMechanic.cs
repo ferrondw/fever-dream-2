@@ -19,12 +19,15 @@ public class TeleporterMechanic : MonoBehaviour, IMechanic
         var cachedVelocity = component.velocity;
         var cachedAngularVelocity = component.angularVelocity;
         var cachedScale = component.transform.localScale;
+        var cachedSimulated = component.simulated;
 
+        component.simulated = false;
         component.transform.MoveTo(transform.position, 0.3f, EaseType.InCubic);
         component.transform.ScaleTo(new Vector3(0.1f, 0.1f, 0.1f), 0.3f, EaseType.InCubic).OnComplete(() =>
         {
             component.transform.MoveTo(endPosition.position, 0.3f, EaseType.InOutCubic).OnComplete(() =>
             {
+                component.simulated = cachedSimulated;
                 component.velocity = cachedVelocity;
                 component.angularVelocity = cachedAngularVelocity;
                 component.transform.ScaleTo(cachedScale, 0.08f, EaseType.OutCubic);

@@ -7,6 +7,15 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/Menu.unity
+    guid: f34a7d2de4cc25a41bc8b69e676d1875
+  - enabled: 1
+    path: Assets/Scenes/TestMechanics.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/TestTeleporter.unity
+    guid: 796d87c2e53f8d247ba9c3f106556d28
+  - enabled: 1
+    path: Assets/Scenes/TestPlatforms.unity
+    guid: 14adbc65634d52c469228ab6f35e53ff
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

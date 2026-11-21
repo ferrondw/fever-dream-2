@@ -19,12 +19,12 @@ public class LavaMechanic : MonoBehaviour, IMechanic
     {
         other.TryGetComponent<PlayerMovement>(out var component);
         if (!component) return;
+        
+        other.TryGetComponent<Rigidbody2D>(out var rb);
+        if (!rb) return;
 
         component.SetMovementState(MovementState.Locked);
-
-        component.transform.MoveTo(transform.position, 0.5f, EaseType.InCubic);
-        component.transform.EulerRotateTo(new Vector3(0, 0, 1000), 0.5f, EaseType.InCubic);
-        component.transform.ScaleTo(Vector3.zero, 0.5f, EaseType.InCubic);
+        rb.bodyType = RigidbodyType2D.Static;
         _camera.OrthographicSizeTo(0.1f, 1f, EaseType.InCubic);
         _transition.In(0.3f, Utility.ReloadCurrentScene);
     }

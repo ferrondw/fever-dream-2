@@ -38,30 +38,10 @@ public class PlayerMovement : MonoBehaviour
         state = stateToSet;
     }
 
-    private void OnApplicationFocus(bool hasFocus)
-    {
-        Cursor.visible = hasFocus;
-    }
-
     private void Update()
     {
         var velocity = rigidbody.velocity;
         var targetSize = 7 + velocity.magnitude * 0.2f;
-        
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
-        
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            Screen.fullScreen = !Screen.fullScreen;
-        }
-        
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            Cursor.lockState = Cursor.lockState == CursorLockMode.Confined ? CursorLockMode.None : CursorLockMode.Confined;
-        }
         
         camera.orthographicSize = Mathf.Lerp(camera.orthographicSize, targetSize, Time.deltaTime * 2);
 
@@ -112,7 +92,8 @@ public class PlayerMovement : MonoBehaviour
     {
         rigidbody.velocity = launchVelocity;
         canShoot = false;
-        CameraFollow.Shake(0.2f, 0.3f);
+        var shakeAmount = launchVelocity.magnitude / 60;
+        CameraFollow.Shake(0.1f, shakeAmount);
         lineRenderer.enabled = false;
         
         onPutt.Invoke();
