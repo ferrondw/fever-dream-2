@@ -20,12 +20,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float stressColorMultiplier;
     [SerializeField] private float rayLength = 1.5f;
     [SerializeField] private LayerMask ignoreMask;
+    [SerializeField] private Transform cameraTarget;
+    [SerializeField] private float cameraTargetStrength;
+    [SerializeField] private float cameraTargetMinDuration;
 
     [Space(20)] [SerializeField] private UnityEvent onPutt;
     [SerializeField] private UnityEvent onLand;
     public UnityEvent onBump;
     
     private Vector2 launchVelocity;
+    private float _timeSincePuttHeld;
+    private bool _puttTimerLocked;
 
     private void Start()
     {
@@ -49,10 +54,13 @@ public class PlayerMovement : MonoBehaviour
         
         if (canShoot && Input.GetMouseButton(0))
         {
+            if(!_puttTimerLocked) _timeSincePuttHeld = Time.time;
+            _puttTimerLocked = true;
             var worldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             worldPosition.z = 0;
 
             Vector2 force = (transform.position - worldPosition) * forceMultiplier;
+            if(Time.time - _timeSincePuttHeld >= cameraTargetMinDuration) cameraTarget.position = (Vector2)transform.position + (force * cameraTargetStrength);
 
             launchVelocity = force / rigidbody.mass;
             DrawArc(launchVelocity);
@@ -60,10 +68,13 @@ public class PlayerMovement : MonoBehaviour
         else if (canShoot && Input.GetMouseButtonUp(0))
         {
             ShootBall();
+            cameraTarget.position = transform.position;
+            _puttTimerLocked = false;
         }
         else
         {
             lineRenderer.enabled = false;
+            _puttTimerLocked = false;
         }
     }
 
