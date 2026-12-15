@@ -8,6 +8,7 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float smoothTime;
     [SerializeField] private Collider2D bounds;
     [SerializeField] private Transform target;
+    [SerializeField] private Rigidbody2D targetRigidbody;
     [SerializeField] private float baseOrthoSize = 5;
     [SerializeField] private float velocityOrthoMultiplier = 0.55f;
 
@@ -21,7 +22,6 @@ public class CameraFollow : MonoBehaviour
     private float _timeAtCurrentFrame;
     private float _timeAtLastFrame;
     private float _fakeDelta;
-    private Rigidbody2D _targetRigidbody;
 
     private void Awake()
     {
@@ -31,7 +31,6 @@ public class CameraFollow : MonoBehaviour
     private void Start()
     {
         _cam = GetComponent<Camera>();
-        _targetRigidbody = target.GetComponent<Rigidbody2D>();
     }
 
     private void Update()
@@ -51,7 +50,7 @@ public class CameraFollow : MonoBehaviour
         transform.position = Vector3.SmoothDamp(transform.position, destination, ref _velocity, smoothTime);
         transform.position += _shakeOffset;
         _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize,
-            baseOrthoSize + _targetRigidbody.velocity.magnitude * velocityOrthoMultiplier, Time.deltaTime * 2);
+            baseOrthoSize + targetRigidbody.velocity.magnitude * velocityOrthoMultiplier, Time.deltaTime * 2);
         transform.position = ClampToBounds(transform.position);
 
         if (visualizeClampedTarget) Debug.DrawLine(target.position, ClampToBounds(target.position), Color.green);

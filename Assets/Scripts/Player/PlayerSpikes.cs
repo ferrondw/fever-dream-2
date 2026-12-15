@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerSpikes : MonoBehaviour
 {
-    [SerializeField] private Rigidbody2D rigidbody;
+    [SerializeField] private new Rigidbody2D rigidbody;
     [SerializeField] private float velocityMultiplier;
 
     private void Update()

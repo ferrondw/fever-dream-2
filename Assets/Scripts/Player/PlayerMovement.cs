@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public MovementState state;
     public static bool canShoot = true;
- 
+
     [SerializeField] private new Camera camera;
     [SerializeField] private new Rigidbody2D rigidbody;
     [SerializeField] private LineRenderer lineRenderer;
@@ -21,13 +21,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rayLength = 1.5f;
     [SerializeField] private LayerMask ignoreMask;
     [SerializeField] private Transform cameraTarget;
-    [SerializeField] private float cameraTargetStrength;
-    [SerializeField] private float cameraTargetMinDuration;
+    [SerializeField] private Vector2 cameraTargetStrength = new(0.3f, 0.15f);
+    [SerializeField] private float cameraTargetMinDuration = 0.3f;
 
     [Space(20)] [SerializeField] private UnityEvent onPutt;
     [SerializeField] private UnityEvent onLand;
     public UnityEvent onBump;
-    
+
     private Vector2 launchVelocity;
     private float _timeSincePuttHeld;
     private bool _puttTimerLocked;
@@ -47,20 +47,24 @@ public class PlayerMovement : MonoBehaviour
     {
         var velocity = rigidbody.velocity;
         var targetSize = 7 + velocity.magnitude * 0.2f;
-        
+
         camera.orthographicSize = Mathf.Lerp(camera.orthographicSize, targetSize, Time.deltaTime * 2);
 
         canShoot = CheckRays();
-        
+
         if (canShoot && Input.GetMouseButton(0))
         {
-            if(!_puttTimerLocked) _timeSincePuttHeld = Time.time;
+            if (!_puttTimerLocked) _timeSincePuttHeld = Time.time;
             _puttTimerLocked = true;
             var worldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             worldPosition.z = 0;
 
             Vector2 force = (transform.position - worldPosition) * forceMultiplier;
-            if(Time.time - _timeSincePuttHeld >= cameraTargetMinDuration) cameraTarget.position = (Vector2)transform.position + (force * cameraTargetStrength);
+            if (Time.time - _timeSincePuttHeld >= cameraTargetMinDuration)
+            {
+                var offset = new Vector2(force.x * cameraTargetStrength.x, (force.y * cameraTargetStrength.y) - (cameraTargetStrength.y * 0.5f));
+                cameraTarget.position = (Vector2)transform.position + offset;
+            }
 
             launchVelocity = force / rigidbody.mass;
             DrawArc(launchVelocity);
@@ -74,6 +78,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             lineRenderer.enabled = false;
+            cameraTarget.position = transform.position;
             _puttTimerLocked = false;
         }
     }
@@ -85,7 +90,7 @@ public class PlayerMovement : MonoBehaviour
         lineRenderer.startColor = stressColor.Evaluate(amount * stressColorMultiplier);
         var col = stressColor.Evaluate(amount * stressColorMultiplier);
         lineRenderer.endColor = new Color(col.r, col.g, col.b, 0);
-        
+
         lineRenderer.enabled = true;
         var currentPosition = (Vector2)transform.position;
         var currentVelocity = initialVelocity;
@@ -106,7 +111,7 @@ public class PlayerMovement : MonoBehaviour
         var shakeAmount = launchVelocity.magnitude / 60;
         CameraFollow.Shake(0.1f, shakeAmount);
         lineRenderer.enabled = false;
-        
+
         onPutt.Invoke();
     }
 

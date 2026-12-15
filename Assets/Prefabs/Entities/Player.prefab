@@ -292,7 +292,7 @@ MonoBehaviour:
   lineRenderer: {fileID: 1321323776082584260}
   numberOfPoints: 40
   timeBetweenPoints: 0.04
-  forceMultiplier: 2
+  forceMultiplier: 3
   stressColor:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
@@ -324,12 +324,13 @@ MonoBehaviour:
     m_NumColorKeys: 5
     m_NumAlphaKeys: 2
   stressColorMultiplier: 4
-  rayLength: 0.6
+  rayLength: 0.8
   ignoreMask:
     serializedVersion: 2
     m_Bits: 55
   cameraTarget: {fileID: 182421080246911165}
-  cameraTargetStrength: 0.3
+  cameraTargetStrength: {x: 0.3, y: 0.15}
+  cameraTargetMinDuration: 0.3
   onPutt:
     m_PersistentCalls:
       m_Calls: []

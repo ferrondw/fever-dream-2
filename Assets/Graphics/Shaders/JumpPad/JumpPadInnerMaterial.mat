@@ -16,7 +16,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 1973
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -46,8 +46,9 @@ Material:
     - _GlowStrength: 0
     - _NoiseStrength: 0.4
     - _QueueControl: 0
-    - _QueueOffset: 0
+    - _QueueOffset: -27
     - _ScrollSpeed: -0.7
+    - _ZRotation: 0
     m_Colors:
     - _Color: {r: 0.8840201, g: 0.54245275, b: 1, a: 1}
   m_BuildTextureStacks: []
