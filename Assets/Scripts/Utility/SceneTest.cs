@@ -8,12 +8,12 @@ using EaseType = Yakanashe.Yautl.EaseType;
 public class SceneTest : MonoBehaviour
 {
     private Transition _transition;
-    private Camera _camera;
+    [SerializeField] private Camera _camera;
 
     private void Start()
     {
         _transition ??= FindAnyObjectByType<Transition>();
-        _camera ??= FindAnyObjectByType<Camera>();
+        _camera ??= GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
 
         _transition.Out(0.01f);
         var camOrtho = _camera.orthographicSize;

@@ -465,7 +465,7 @@ GameObject:
   - component: {fileID: 406462795}
   - component: {fileID: 406462794}
   - component: {fileID: 406462793}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Closed Sprite Shape (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6227,7 +6227,7 @@ GameObject:
   - component: {fileID: 1172818061}
   - component: {fileID: 1172818060}
   - component: {fileID: 1172818059}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Closed Sprite Shape (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6646,7 +6646,7 @@ GameObject:
   - component: {fileID: 1395233779}
   - component: {fileID: 1395233778}
   - component: {fileID: 1395233777}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Closed Sprite Shape (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1,32 +1,38 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
-using TMPro;
-using UnityEngine.SceneManagement;
-using Yakanashe.Wiper;
 
 public class PlayerMovement : MonoBehaviour
 {
     public MovementState state;
     public static bool canShoot = true;
-
-    [SerializeField] private new Camera camera;
+    
     [SerializeField] private new Rigidbody2D rigidbody;
+    
+    [Header("Putt Prediction")]
     [SerializeField] private LineRenderer lineRenderer;
-    [SerializeField] private int numberOfPoints;
-    [SerializeField] private float timeBetweenPoints;
-    [SerializeField] private float forceMultiplier;
+    [SerializeField] private int numberOfPoints = 40;
+    [SerializeField] private float timeBetweenPoints = 0.04f;
     [SerializeField] private Gradient stressColor;
     [SerializeField] private float stressColorMultiplier;
-    [SerializeField] private float rayLength = 1.5f;
-    [SerializeField] private LayerMask ignoreMask;
+    
+    [Header("Putting")]
+    [SerializeField] private float forceMultiplier = 3.2f;
+    [SerializeField] private float groundCheckRadius = 0.8f;
+    [SerializeField] private LayerMask groundLayerMask;
+    
+    [Header("Camera Tweaks")]
+    [SerializeField] private new Camera camera;
     [SerializeField] private Transform cameraTarget;
     [SerializeField] private Vector2 cameraTargetStrength = new(0.3f, 0.15f);
     [SerializeField] private float cameraTargetMinDuration = 0.3f;
-
-    [Space(20)] [SerializeField] private UnityEvent onPutt;
-    [SerializeField] private UnityEvent onLand;
-    public UnityEvent onBump;
+    
+    [Header("Sticking")]
+    [SerializeField] private float stickForce = 5f;
+    [SerializeField] private float unstickSpeedThreshold = 2f;
+    
+    [Header("Events")]
+    [SerializeField] private UnityEvent onPutt;
+    [SerializeField] private UnityEvent onBump;
 
     private Vector2 launchVelocity;
     private float _timeSincePuttHeld;
@@ -45,39 +51,41 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (state == MovementState.Locked) return;
         var velocity = rigidbody.velocity;
         var targetSize = 7 + velocity.magnitude * 0.2f;
 
         camera.orthographicSize = Mathf.Lerp(camera.orthographicSize, targetSize, Time.deltaTime * 2);
+        canShoot = IsNearGround();
 
-        canShoot = CheckRays();
+        if (!canShoot)
+        {
+            lineRenderer.enabled = false;
+            cameraTarget.position = transform.position;
+            _puttTimerLocked = false;
+            return;
+        }
 
-        if (canShoot && Input.GetMouseButton(0))
+        if (Input.GetMouseButton(0))
         {
             if (!_puttTimerLocked) _timeSincePuttHeld = Time.time;
             _puttTimerLocked = true;
-            var worldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var worldPosition = camera.ScreenToWorldPoint(Input.mousePosition);
             worldPosition.z = 0;
 
             Vector2 force = (transform.position - worldPosition) * forceMultiplier;
             if (Time.time - _timeSincePuttHeld >= cameraTargetMinDuration)
             {
-                var offset = new Vector2(force.x * cameraTargetStrength.x, (force.y * cameraTargetStrength.y) - (cameraTargetStrength.y * 0.5f));
+                var offset = new Vector2(force.x * cameraTargetStrength.x, force.y * cameraTargetStrength.y - cameraTargetStrength.y * 0.5f);
                 cameraTarget.position = (Vector2)transform.position + offset;
             }
 
             launchVelocity = force / rigidbody.mass;
             DrawArc(launchVelocity);
         }
-        else if (canShoot && Input.GetMouseButtonUp(0))
+        else if (Input.GetMouseButtonUp(0))
         {
             ShootBall();
-            cameraTarget.position = transform.position;
-            _puttTimerLocked = false;
-        }
-        else
-        {
-            lineRenderer.enabled = false;
             cameraTarget.position = transform.position;
             _puttTimerLocked = false;
         }
@@ -112,26 +120,37 @@ public class PlayerMovement : MonoBehaviour
         CameraFollow.Shake(0.1f, shakeAmount);
         lineRenderer.enabled = false;
 
-        onPutt.Invoke();
+        onPutt?.Invoke();
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
         var collisionTransform = other.transform;
-        var distanceY = transform.position.y - collisionTransform.position.y - collisionTransform.lossyScale.y / 2;
-        if (!(distanceY > 0)) return; // on top of platform
-        onLand.Invoke();
+        onBump?.Invoke();
+    }
+    
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (rigidbody.velocity.magnitude < unstickSpeedThreshold)
+            return;
+
+        foreach (var contact in collision.contacts)
+        {
+            rigidbody.AddForce(-contact.normal * stickForce, ForceMode2D.Force);
+        }
     }
 
-    private bool CheckRays()
+
+    private bool IsNearGround()
     {
-        return Physics2D.OverlapCircle(transform.position, rayLength, ignoreMask);
+        return Physics2D.OverlapCircle(transform.position, groundCheckRadius, groundLayerMask);
     }
 
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, rayLength);
+        Gizmos.DrawWireSphere(transform.position, groundCheckRadius);
+        Gizmos.DrawLine(transform.position, transform.position + (Vector3)rigidbody.velocity);
     }
 }

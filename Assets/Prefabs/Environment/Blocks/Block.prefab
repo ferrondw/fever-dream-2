@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7485332775904798294}
   - component: {fileID: 4466366465778104679}
   - component: {fileID: 7714827190231932694}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BlockFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112,7 +112,7 @@ GameObject:
   - component: {fileID: 8392738044023239478}
   - component: {fileID: 5016246614555530033}
   - component: {fileID: 4301791938360300322}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}

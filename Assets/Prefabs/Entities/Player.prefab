@@ -41,7 +41,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8018851073449863248}
   - component: {fileID: 48496862566719640}
-  - component: {fileID: 1194761659508977804}
   m_Layer: 3
   m_Name: Spikes2
   m_TagString: Untagged
@@ -57,12 +56,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1719108578799417297}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.19509031, w: 0.98078537}
+  m_LocalRotation: {x: -0, y: -0, z: 0.19509031, w: 0.98078537}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.98, y: 0.98, z: 0.98}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 4952102848980500019}
+  m_Father: {fileID: 6079817586671914015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 22.5}
 --- !u!212 &48496862566719640
 SpriteRenderer:
@@ -108,7 +107,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: 33e18abe4c78bc6468cfd8aabaa64b8f, type: 3}
-  m_Color: {r: 0.52064794, g: 0.7457112, b: 0.8490566, a: 1}
+  m_Color: {r: 0.29803923, g: 0.61960787, b: 0.61960787, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -118,20 +117,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1194761659508977804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1719108578799417297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 484af2f10e95dc34dac23d226b5edbc4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rigidbody: {fileID: 6706168200644093991}
-  velocityMultiplier: 0.6
 --- !u!1 &3723690852475090144
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,7 +147,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.98, y: 0.98, z: 0.98}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 8018851073449863248}
   m_Father: {fileID: 4952102848980500019}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6494037706406681204
@@ -209,7 +195,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 33e18abe4c78bc6468cfd8aabaa64b8f, type: 3}
-  m_Color: {r: 0.7216981, g: 1, b: 0.9940619, a: 1}
+  m_Color: {r: 0.48235297, g: 0.87843144, b: 0.87843144, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -267,11 +253,10 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -16.78, y: -1.14, z: 0}
   m_LocalScale: {x: 0.55, y: 0.55, z: 1.1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 182421080246911165}
   - {fileID: 6079817586671914015}
-  - {fileID: 8018851073449863248}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &570193831345365396
@@ -287,28 +272,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   state: 0
-  camera: {fileID: 0}
   rigidbody: {fileID: 6706168200644093991}
   lineRenderer: {fileID: 1321323776082584260}
   numberOfPoints: 40
   timeBetweenPoints: 0.04
-  forceMultiplier: 3
   stressColor:
     serializedVersion: 2
-    key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 0.43529412, g: 1, b: 0.35686275, a: 1}
-    key2: {r: 1, g: 0.99109554, b: 0.2735849, a: 0}
-    key3: {r: 1, g: 0.5511965, b: 0.21698111, a: 0}
-    key4: {r: 1, g: 0.20754719, b: 0.20754719, a: 0}
-    key5: {r: 0, g: 0, b: 0, a: 0}
+    key0: {r: 0.068529725, g: 0.22556381, b: 0.25943398, a: 1}
+    key1: {r: 0.08597365, g: 0.28241578, b: 0.3254717, a: 1}
+    key2: {r: 0.14017445, g: 0.43458077, b: 0.495283, a: 0}
+    key3: {r: 0.26824492, g: 0.57916504, b: 0.6462264, a: 0}
+    key4: {r: 0.6, g: 0.86274517, b: 0.96470594, a: 0}
+    key5: {r: 0.8745099, g: 0.9921569, b: 0.9921569, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
-    ctime0: 7806
-    ctime1: 30165
-    ctime2: 46549
-    ctime3: 55994
-    ctime4: 65535
-    ctime5: 0
+    ctime0: 0
+    ctime1: 9059
+    ctime2: 25636
+    ctime3: 41441
+    ctime4: 59753
+    ctime5: 65535
     ctime6: 0
     ctime7: 0
     atime0: 0
@@ -321,20 +304,21 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 5
+    m_NumColorKeys: 6
     m_NumAlphaKeys: 2
   stressColorMultiplier: 4
-  rayLength: 0.8
-  ignoreMask:
+  forceMultiplier: 3.2
+  groundCheckRadius: 0.8
+  groundLayerMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 64
+  camera: {fileID: 0}
   cameraTarget: {fileID: 182421080246911165}
   cameraTargetStrength: {x: 0.3, y: 0.15}
   cameraTargetMinDuration: 0.3
+  stickForce: 7
+  unstickSpeedThreshold: 1.5
   onPutt:
-    m_PersistentCalls:
-      m_Calls: []
-  onLand:
     m_PersistentCalls:
       m_Calls: []
   onBump:
@@ -396,7 +380,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  m_Color: {r: 0.4015664, g: 0.74827355, b: 0.9056604, a: 1}
+  m_Color: {r: 0.762638, g: 0.9175191, b: 0.9858491, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
